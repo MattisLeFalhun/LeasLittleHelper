@@ -15,16 +15,7 @@ class TimeStorage {
     final prefs = await SharedPreferences.getInstance();
     final key = _prefix + TimeEntry.dateKey(date);
     final value = prefs.getString(key);
-    if (value == null) return null;
-
-    final parts = value.split(':');
-    if (parts.length != 2) return null;
-
-    final hour = int.tryParse(parts[0]);
-    final minute = int.tryParse(parts[1]);
-    if (hour == null || minute == null) return null;
-
-    return TimeEntry(date: date, hour: hour, minute: minute);
+    return _parseTimeEntry(date, value);
   }
 
   Future<Map<DateTime, TimeEntry>> getEntriesForMonth(int year, int month) async {
@@ -36,17 +27,24 @@ class TimeStorage {
       final date = DateTime(year, month, day);
       final key = _prefix + TimeEntry.dateKey(date);
       final value = prefs.getString(key);
-      if (value != null) {
-        final parts = value.split(':');
-        if (parts.length == 2) {
-          final hour = int.tryParse(parts[0]);
-          final minute = int.tryParse(parts[1]);
-          if (hour != null && minute != null) {
-            entries[date] = TimeEntry(date: date, hour: hour, minute: minute);
-          }
-        }
+      final entry = _parseTimeEntry(date, value);
+      if (entry != null) {
+        entries[date] = entry;
       }
     }
     return entries;
+  }
+
+  TimeEntry? _parseTimeEntry(DateTime date, String? value) {
+    if (value == null) return null;
+
+    final parts = value.split(':');
+    if (parts.length != 2) return null;
+
+    final hour = int.tryParse(parts[0]);
+    final minute = int.tryParse(parts[1]);
+    if (hour == null || minute == null) return null;
+
+    return TimeEntry(date: date, hour: hour, minute: minute);
   }
 }

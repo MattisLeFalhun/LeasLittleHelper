@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../services/time_storage.dart';
 import '../models/time_entry.dart';
+import '../utils/date_formatter.dart';
 
 class TimeEditorDialog extends StatefulWidget {
   final DateTime date;
@@ -71,7 +72,7 @@ class _TimeEditorDialogState extends State<TimeEditorDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(_formatDate(widget.date)),
+      title: Text(formatLongDate(widget.date)),
       content: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -137,13 +138,5 @@ class _TimeEditorDialogState extends State<TimeEditorDialog> {
         ),
       ],
     );
-  }
-
-  String _formatDate(DateTime date) {
-    const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-    return '${months[date.month - 1]} ${date.day}, ${date.year}';
   }
 }

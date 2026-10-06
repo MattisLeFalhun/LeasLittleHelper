@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/time_storage.dart';
 import '../models/time_entry.dart';
+import '../utils/date_formatter.dart';
 import 'time_editor_dialog.dart';
 
 class CalendarScreen extends StatefulWidget {
@@ -80,10 +81,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   Widget _buildMonthHeader() {
-    const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Row(
@@ -94,7 +91,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             onPressed: _previousMonth,
           ),
           Text(
-            '${months[_currentMonth.month - 1]} ${_currentMonth.year}',
+            '${monthNames[_currentMonth.month - 1]} ${_currentMonth.year}',
             style: Theme.of(context).textTheme.titleLarge,
           ),
           IconButton(
@@ -128,6 +125,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget _buildCalendarGrid() {
     final firstDayOfMonth = DateTime(_currentMonth.year, _currentMonth.month, 1);
     final daysInMonth = DateTime(_currentMonth.year, _currentMonth.month + 1, 0).day;
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
 
     // Monday = 1, Sunday = 7 in Dart's weekday
     final startingWeekday = firstDayOfMonth.weekday;
@@ -151,15 +150,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
         if (day > daysInMonth) {
           return const SizedBox();
         }
-        return _buildDayCell(day);
+        return _buildDayCell(day, today);
       },
     );
   }
 
-  Widget _buildDayCell(int day) {
+  Widget _buildDayCell(int day, DateTime today) {
     final date = DateTime(_currentMonth.year, _currentMonth.month, day);
     final entry = _entries[date];
-    final isToday = _isToday(date);
+    final isToday = date == today;
 
     return GestureDetector(
       onTap: () => _editDay(date),
@@ -199,12 +198,5 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
       ),
     );
-  }
-
-  bool _isToday(DateTime date) {
-    final now = DateTime.now();
-    return date.year == now.year &&
-        date.month == now.month &&
-        date.day == now.day;
   }
 }
