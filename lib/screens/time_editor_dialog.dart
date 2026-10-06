@@ -78,7 +78,7 @@ class _TimeEditorDialogState extends State<TimeEditorDialog> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(
-            width: 60,
+            width: 80,
             child: TextField(
               controller: _hourController,
               keyboardType: TextInputType.number,
@@ -107,7 +107,7 @@ class _TimeEditorDialogState extends State<TimeEditorDialog> {
             ),
           ),
           SizedBox(
-            width: 60,
+            width: 80,
             child: TextField(
               controller: _minuteController,
               focusNode: _minuteFocusNode,
