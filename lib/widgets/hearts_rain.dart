@@ -78,7 +78,10 @@ class _HeartsRainState extends State<HeartsRain>
                     opacity: opacity.clamp(0.0, 1.0),
                     child: Text(
                       '❤️',
-                      style: TextStyle(fontSize: heart.size),
+                      style: TextStyle(
+                        fontSize: heart.size,
+                        decoration: TextDecoration.none,
+                      ),
                     ),
                   ),
                 );
