@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../services/time_storage.dart';
 import '../utils/date_formatter.dart';
+import '../widgets/hearts_rain.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -48,6 +49,9 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     await _storage.saveTime(DateTime.now(), hour, minute);
+    if (mounted) {
+      showHeartsRain(context);
+    }
     setState(() {
       _saved = true;
     });

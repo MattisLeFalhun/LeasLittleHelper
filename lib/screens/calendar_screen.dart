@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/time_storage.dart';
 import '../models/time_entry.dart';
 import '../utils/date_formatter.dart';
+import '../widgets/hearts_rain.dart';
 import 'time_editor_dialog.dart';
 
 class CalendarScreen extends StatefulWidget {
@@ -58,7 +59,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
         storage: _storage,
       ),
     );
-    if (result == true) {
+    if (result == true && mounted) {
+      showHeartsRain(context);
       _loadEntries();
     }
   }
