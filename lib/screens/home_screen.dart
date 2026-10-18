@@ -20,14 +20,16 @@ class _HomeScreenState extends State<HomeScreen> {
   final _storage = TimeStorage();
   bool _saved = false;
 
+  DateTime get _shiftDate => DateTime.now().subtract(const Duration(days: 1));
+
   @override
   void initState() {
     super.initState();
-    _loadTodayEntry();
+    _loadYesterdayEntry();
   }
 
-  Future<void> _loadTodayEntry() async {
-    final entry = await _storage.getTime(DateTime.now());
+  Future<void> _loadYesterdayEntry() async {
+    final entry = await _storage.getTime(_shiftDate);
     if (entry != null) {
       setState(() {
         _hourController.text = entry.hour.toString().padLeft(2, '0');
@@ -49,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
 
-    await _storage.saveTime(DateTime.now(), hour, minute);
+    await _storage.saveTime(_shiftDate, hour, minute);
     if (mounted) {
       showHeartsRain(context);
       showLoveMessageModal(context);
@@ -93,12 +95,12 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Log your time for today',
+              'Log your shift end time',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
             Text(
-              formatLongDate(DateTime.now()),
+              formatLongDate(_shiftDate),
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: Colors.grey[600],
                   ),
