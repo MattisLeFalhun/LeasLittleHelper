@@ -11,6 +11,12 @@ class TimeStorage {
     await prefs.setString(key, value);
   }
 
+  Future<void> deleteTime(DateTime date) async {
+    final prefs = await SharedPreferences.getInstance();
+    final key = _prefix + TimeEntry.dateKey(date);
+    await prefs.remove(key);
+  }
+
   Future<TimeEntry?> getTime(DateTime date) async {
     final prefs = await SharedPreferences.getInstance();
     final key = _prefix + TimeEntry.dateKey(date);

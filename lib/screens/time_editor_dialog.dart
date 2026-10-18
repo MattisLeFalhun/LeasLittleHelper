@@ -69,6 +69,13 @@ class _TimeEditorDialogState extends State<TimeEditorDialog> {
     );
   }
 
+  Future<void> _delete() async {
+    await widget.storage.deleteTime(widget.date);
+    if (mounted) {
+      Navigator.of(context).pop(true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -128,6 +135,12 @@ class _TimeEditorDialogState extends State<TimeEditorDialog> {
         ],
       ),
       actions: [
+        if (widget.existingEntry != null)
+          TextButton(
+            onPressed: _delete,
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Delete'),
+          ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
           child: const Text('Cancel'),
