@@ -1,17 +1,27 @@
-# leas_little_helper_temp
+# Lea's Little Helper
 
-A new Flutter project.
+A Flutter app to log work times, with love messages and hearts rain animations.
 
-## Getting Started
+## Install on Phone
 
-This project is a starting point for a Flutter application.
+1. Connect your phone via USB
+2. Enable USB debugging in Developer Options
+3. Run:
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter run --release
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Or to install without keeping the terminal attached:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter install --release
+```
+
+## Troubleshooting
+
+If `flutter devices` hangs, restart ADB:
+
+```bash
+adb kill-server && adb start-server
+```
